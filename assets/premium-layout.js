@@ -200,13 +200,17 @@
       'header .tjm-menu-button, header .menu-toggle, header .bd-menu-toggle, header #profile-button, header #guide-menu-toggle'
     );
     const header=menuButton?.closest('header')||document.querySelector('header');
-    if(!header||!menuButton)return;
-    const host=menuButton.closest('.tjm-masthead-row,.header-inner,.wrap')||header;
+    if(!header)return;
+    const host=menuButton?.closest('.tjm-masthead-row,.header-inner,.wrap')||header.querySelector('.header-inner,.tjm-masthead-row,.wrap')||header;
     host.classList.add('tjm-has-language-switch');
     const controls=document.createElement('div');
     controls.className='tjm-language-menu-group';
-    menuButton.before(controls);
-    controls.append(menuButton);
+    if(menuButton){
+      menuButton.before(controls);
+      controls.append(menuButton);
+    }else{
+      host.append(controls);
+    }
     const suffix=location.search+location.hash;
     const makeLink=(href,longLabel,shortLabel,language,active)=>{
       const link=document.createElement('a');
