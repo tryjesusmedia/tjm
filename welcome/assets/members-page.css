@@ -262,7 +262,7 @@ body.premium-members .premium-destination-heading {
   gap:13px;
   min-height:180px;
   padding:26px;
-  cursor:pointer;
+  cursor:default;
   list-style:none;
 }
 body.premium-members .member-card-title {
@@ -327,3 +327,12 @@ body.premium-members .premium-destination-content .button {
 /* Keep the destination action visible without requiring a card expansion. */
 body.premium-members .premium-destination-content {display:block!important;}
 body.premium-members .premium-destination-content .button {margin-top:4px;}
+
+/* Standardize all member-card supporting text. */
+body.premium-members .member-card-subtitle {
+  font-family:Montserrat,Arial,sans-serif !important;
+  font-size:18px !important;
+  font-weight:400 !important;
+  line-height:1.55 !important;
+  letter-spacing:normal !important;
+}
