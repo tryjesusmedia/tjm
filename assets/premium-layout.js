@@ -337,21 +337,7 @@
     if(path==='/welcome' || (path==='/signupcomplete' && document.body.dataset.page!=='sales') || path==='/es/welcome') {
       document.body.classList.add('premium-members');
       const main=q('main');
-      const existingIntro=q('.premium-member-start',main);const intro=existingIntro||document.createElement('section');if(!existingIntro){intro.className='premium-member-start';
-      intro.innerHTML=spanish
-        ? '<h1>¿Por dónde te gustaría comenzar?</h1><p>Elige tu próximo paso. Vuelve cuando estés listo.</p><div class="premium-destinations"><article class="premium-destination" id="chronological-reading-plan"><h2 class="chronbible-wordmark"><img src="/welcome/assets/chronbible-wordmark-es.png" alt="La Guía ChronBible" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;"></h2><p>Sigue la historia de la Biblia en el orden en que sucedió.</p><a class="button" href="/es/chronbible/?view=journey">Abrir ChronBible</a></article><article class="premium-destination" id="bible-decoded"><h2>Bible Decoded</h2><p>Aprende maneras prácticas de comprender las Escrituras con Pastor Kal.</p><a class="button" href="/es/bibledecoded/">Explorar Bible Decoded</a></article><article class="premium-destination"><h2>Guías bíblicas</h2><p>Explora preguntas sobre Jesús, la fe y la profecía bíblica.</p><a class="button" href="#bible-guides">Elegir una guía bíblica</a></article></div>'
-        : '<h1>Where would you like to begin?</h1><p>Choose your next step. Come back whenever you’re ready.</p><div class="premium-destinations"><article class="premium-destination" id="chronological-reading-plan">
-        
-        <h2 class="chronbible-wordmark">
-  <img
-    src="/welcome/assets/chronbible-wordmark.png"
-    alt="The ChronBible"
-    style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;"
-  >
-</h2>
-      
-      <p>Follow the Bible story in the order it happened.</p><a class="button" href="/chronbible/?view=journey">Open ChronBible</a></article><article class="premium-destination" id="bible-decoded"><h2>Bible Decoded</h2><p>Learn practical ways to understand Scripture with Pastor Kal.</p><a class="button" href="/bibledecoded/">Explore Bible Decoded</a></article><article class="premium-destination"><h2>Bible Guides</h2><p>Explore questions about Jesus, faith, and Bible prophecy.</p><a class="button" href="#bible-guides">Choose a Bible guide</a></article></div>';
-      q('#chronological-reading-plan',main)?.remove();q('#bible-decoded',main)?.remove();main.prepend(intro);}
+      const intro=q('.premium-member-start',main);
       const folds=spanish
         ? [['#bible-guides','Elegir una guía bíblica'],['#watch','Ver en YouTube'],['#live-discussion','Unirse a la conversación semanal por Zoom'],['#whatsapp-group','Conectarse con nuestra familia de WhatsApp'],['#ask-pastor-kal','Preguntar a Pastor Kal IA'],['#shop','Explorar la tienda']]
         : [['#bible-guides','Choose a Bible guide'],['#watch','Watch on YouTube'],['#live-discussion','Join the weekly Zoom discussion'],['#whatsapp-group','Connect with our WhatsApp family'],['#ask-pastor-kal','Ask Pastor Kal AI'],['#shop','Explore the store']];
