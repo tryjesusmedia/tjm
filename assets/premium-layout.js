@@ -109,6 +109,7 @@
     ['/mo/', '/es/mo/'],
     ['/hi/', '/es/hi/'],
     ['/chronbible/', '/es/chronbible/'],
+    ['/chronbible/read/', '/es/chronbible/read/'],
     ['/guidesonline/', '/es/guidesonline/'],
     ['/bibledecoded/', '/es/bibledecoded/'],
     ['/bibledecoded/welcome/', '/es/bibledecoded/welcome/'],
