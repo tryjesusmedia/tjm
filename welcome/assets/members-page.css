@@ -54,8 +54,7 @@ html body.premium-system.premium-members .site-nav .locations-dropdown > summary
   letter-spacing:0 !important;
   text-transform:none !important;
   text-align:center;
-  cursor:pointer;
-  list-style:none;
+  cursor:default;
 }
 body.premium-members .site-nav .locations-dropdown > summary::-webkit-details-marker {display:none;}
 body.premium-members .site-nav .locations-dropdown > summary::marker {content:"";}
@@ -219,7 +218,7 @@ body.premium-members .premium-pastor-intro > p {
 }
 
 
-/* Welcome page: expandable member destination cards, consistent on phone and desktop. */
+/* Welcome page: always-visible member destination cards, consistent on phone and desktop. */
 body.premium-members .premium-member-start {
   box-sizing:border-box;
   width:min(1180px,calc(100% - 40px));
@@ -245,7 +244,7 @@ body.premium-members .premium-destinations {
   margin-top:30px;
   align-items:start;
 }
-body.premium-members details.premium-destination {
+body.premium-members .premium-destination {
   display:block;
   min-width:0;
   padding:0;
@@ -256,7 +255,7 @@ body.premium-members details.premium-destination {
   color:#311e33;
   box-shadow:0 5px 18px rgba(49,30,51,.07);
 }
-body.premium-members details.premium-destination > summary {
+body.premium-members .premium-destination-heading {
   display:flex;
   flex-direction:column;
   align-items:flex-start;
@@ -266,7 +265,6 @@ body.premium-members details.premium-destination > summary {
   cursor:pointer;
   list-style:none;
 }
-body.premium-members details.premium-destination > summary::-webkit-details-marker {display:none;}
 body.premium-members .member-card-title {
   display:block;
   width:100%;
@@ -300,7 +298,6 @@ body.premium-members .member-card-toggle b {
   color:#f3e8d0;
   font-size:20px;
 }
-body.premium-members details.premium-destination[open] .member-card-toggle b {transform:rotate(45deg);}
 body.premium-members .premium-destination-content {
   padding:0 26px 26px;
 }
@@ -323,6 +320,10 @@ body.premium-members .premium-destination-content .button {
 @media(max-width:850px) {
   body.premium-members .premium-destinations {grid-template-columns:1fr;gap:16px;}
   body.premium-members .premium-member-start {width:calc(100% - 32px);padding-top:28px;}
-  body.premium-members details.premium-destination > summary {min-height:0;padding:22px;}
+  body.premium-members .premium-destination-heading {min-height:0;padding:22px;}
   body.premium-members .premium-destination-content {padding:0 22px 22px;}
 }
+
+/* Keep the destination action visible without requiring a card expansion. */
+body.premium-members .premium-destination-content {display:block!important;}
+body.premium-members .premium-destination-content .button {margin-top:4px;}
