@@ -217,3 +217,112 @@ body.premium-members .premium-pastor-intro > p {
     gap:clamp(32px,4vw,64px);
   }
 }
+
+
+/* Welcome page: expandable member destination cards, consistent on phone and desktop. */
+body.premium-members .premium-member-start {
+  box-sizing:border-box;
+  width:min(1180px,calc(100% - 40px));
+  max-width:1180px;
+  margin:0 auto;
+  padding:42px 0 30px;
+}
+body.premium-members .premium-member-start > h1 {
+  margin:0 0 14px;
+  color:#171418;
+  font:700 clamp(34px,4.2vw,48px)/1.16 Georgia,serif;
+}
+body.premium-members .premium-member-start > p {
+  margin:0;
+  max-width:60ch;
+  color:#311e33;
+  font:400 clamp(19px,2vw,23px)/1.55 Montserrat,Arial,sans-serif;
+}
+body.premium-members .premium-destinations {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  margin-top:30px;
+  align-items:start;
+}
+body.premium-members details.premium-destination {
+  display:block;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #bba78e;
+  border-radius:16px;
+  background:#eadfcd;
+  color:#311e33;
+  box-shadow:0 5px 18px rgba(49,30,51,.07);
+}
+body.premium-members details.premium-destination > summary {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:13px;
+  min-height:180px;
+  padding:26px;
+  cursor:pointer;
+  list-style:none;
+}
+body.premium-members details.premium-destination > summary::-webkit-details-marker {display:none;}
+body.premium-members .member-card-title {
+  display:block;
+  width:100%;
+  color:#311e33;
+  font:700 clamp(23px,2.2vw,30px)/1.2 Georgia,serif;
+}
+body.premium-members .member-card-subtitle {
+  display:block;
+  color:#311e33;
+  font:400 18px/1.55 Montserrat,Arial,sans-serif;
+}
+body.premium-members .member-card-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(49,30,51,.18);
+  color:#6f4868;
+  font:700 15px/1.3 Montserrat,Arial,sans-serif;
+}
+body.premium-members .member-card-toggle b {
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:#311e33;
+  color:#f3e8d0;
+  font-size:20px;
+}
+body.premium-members details.premium-destination[open] .member-card-toggle b {transform:rotate(45deg);}
+body.premium-members .premium-destination-content {
+  padding:0 26px 26px;
+}
+body.premium-members .premium-destination-content p {
+  margin:0 0 20px;
+  color:#311e33;
+  font:400 17px/1.6 Montserrat,Arial,sans-serif;
+}
+body.premium-members .premium-destination-content .button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  padding:12px 20px;
+  border-radius:10px;
+  background:#311e33;
+  color:#f3e8d0;
+  text-decoration:none;
+}
+@media(max-width:850px) {
+  body.premium-members .premium-destinations {grid-template-columns:1fr;gap:16px;}
+  body.premium-members .premium-member-start {width:calc(100% - 32px);padding-top:28px;}
+  body.premium-members details.premium-destination > summary {min-height:0;padding:22px;}
+  body.premium-members .premium-destination-content {padding:0 22px 22px;}
+}
