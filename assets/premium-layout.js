@@ -145,12 +145,10 @@
     return language==='es'?pair.spanish:pair.english;
   }
   function enforceLanguagePreference() {
-    const language=preferredLanguage();
-    if(!language)return false;
-    const target=pairedLanguagePath(location.pathname,language);
-    if(!target||normalizeLanguagePath(target)===normalizeLanguagePath(location.pathname))return false;
-    location.replace(target+location.search+location.hash);
-    return true;
+    // The URL is authoritative: / stays English and /es/ stays Spanish.
+    // Keep the saved preference for link navigation, but never redirect a
+    // directly requested page based on an older browser preference.
+    return false;
   }
   function localizeEquivalentLinks(root=document) {
     const language=preferredLanguage();
