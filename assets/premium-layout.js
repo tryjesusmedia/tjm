@@ -27,7 +27,7 @@
       ['♪','TikTok','https://www.tiktok.com/@tryjesusmedia'],
       ['✉','Correo','mailto:info@tryjesusmedia.com'],
       ['▣','Texto','sms:+18162596486'],
-      ['▦','Reservar llamada','https://calendly.com/kalroller/tryjesusmedia'],
+      ['▦','Reservar llamada','https://scheduler.zoom.us/kalroller/30-mins-with-kal'],
       ['◆','Tienda',signup||'https://try-jesus-new-york-shop.fourthwall.com/'],
       ['◉','WhatsApp','https://chat.whatsapp.com/Lqv7ZVbC3PPBmQNMjRoXaM']
     ]:[
@@ -37,7 +37,7 @@
       ['♪','TikTok','https://www.tiktok.com/@tryjesusmedia'],
       ['✉','Email','mailto:info@tryjesusmedia.com'],
       ['▣','Text','sms:+18162596486'],
-      ['▦','Book a Call','https://calendly.com/kalroller/tryjesusmedia'],
+      ['▦','Book a Call','https://scheduler.zoom.us/kalroller/30-mins-with-kal'],
       ['◆','Merch',signup||'https://try-jesus-new-york-shop.fourthwall.com/'],
       ['◉','WhatsApp','https://chat.whatsapp.com/Lqv7ZVbC3PPBmQNMjRoXaM']
     ];
