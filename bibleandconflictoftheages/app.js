@@ -20,7 +20,6 @@
   const authGate = document.getElementById("auth-gate");
   const authError = document.getElementById("auth-error");
   const signInButton = document.getElementById("google-sign-in");
-  const appleSignInButton = document.getElementById("apple-sign-in");
   const emailSignInForm = document.getElementById("email-sign-in");
   const emailSignInStatus = document.getElementById("email-sign-in-status");
   const guestButton = document.getElementById("continue-without-sign-in");
@@ -1183,7 +1182,6 @@ function taskGroupComplete(reading, kind) {
   });
   document.getElementById("sign-out").addEventListener("click", async () => { guestBrowsing = false; await db.auth.signOut({ scope: "local" }); });
   signInButton.addEventListener("click", () => signInProvider("google", signInButton));
-  appleSignInButton.addEventListener("click", () => signInProvider("apple", appleSignInButton));
   emailSignInForm.addEventListener("submit", signInEmail);
   guestButton.addEventListener("click", () => {
     guestBrowsing = true;
