@@ -86,137 +86,47 @@ if (window.location.pathname.replace(/\/$/, '') === '/signupcomplete') {
   });
 
 
-  // Weekly meeting countdown: every Thursday at 8:00 PM in America/New_York.
-  // Using an IANA time zone keeps the timer accurate through EST/EDT changes.
+  // One-time Zoom Bible discussion: January 7, 2027 at 8:00 PM Eastern.
   const countdownRoot = document.querySelector('[data-meeting-countdown]');
 
   if (countdownRoot) {
-    const timeZone = 'America/New_York';
+    const targetMeeting = new Date('2027-01-08T01:00:00Z');
     const daysElement = document.getElementById('countdownDays');
     const hoursElement = document.getElementById('countdownHours');
     const minutesElement = document.getElementById('countdownMinutes');
     const secondsElement = document.getElementById('countdownSeconds');
     const dateElement = document.getElementById('nextMeetingDate');
     const localDateElement = document.getElementById('localMeetingDate');
-
-    const zonedPartsFormatter = new Intl.DateTimeFormat('en-US', {
-      timeZone,
+    const easternFormatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      weekday: 'long',
       year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23'
-    });
-
-    const displayFormatter = new Intl.DateTimeFormat(spanish ? 'es-US' : 'en-US', {
-      timeZone,
-      weekday: 'long',
       month: 'long',
       day: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
       timeZoneName: 'short'
     });
-
-    const localDisplayFormatter = new Intl.DateTimeFormat(spanish ? 'es-US' : undefined, {
+    const localFormatter = new Intl.DateTimeFormat(undefined, {
       weekday: 'long',
+      year: 'numeric',
       month: 'long',
       day: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
       timeZoneName: 'short'
     });
-
-    const getZonedParts = (date) => {
-      const values = {};
-      zonedPartsFormatter.formatToParts(date).forEach(({ type, value }) => {
-        if (type !== 'literal') values[type] = Number(value);
-      });
-      return values;
-    };
-
-    const zonedDateTimeToUtc = ({ year, month, day, hour, minute = 0, second = 0 }) => {
-      const desired = Date.UTC(year, month - 1, day, hour, minute, second);
-      let timestamp = desired;
-
-      // Two passes account for the current Eastern offset, including DST.
-      for (let pass = 0; pass < 3; pass += 1) {
-        const actual = getZonedParts(new Date(timestamp));
-        const actualAsUtc = Date.UTC(
-          actual.year,
-          actual.month - 1,
-          actual.day,
-          actual.hour,
-          actual.minute,
-          actual.second
-        );
-        timestamp += desired - actualAsUtc;
-      }
-
-      return new Date(timestamp);
-    };
-
-    const getNextMeeting = (now = new Date()) => {
-      const easternNow = getZonedParts(now);
-      const easternDate = new Date(Date.UTC(
-        easternNow.year,
-        easternNow.month - 1,
-        easternNow.day
-      ));
-      const thursday = 4;
-      let daysUntilThursday = (thursday - easternDate.getUTCDay() + 7) % 7;
-      let meetingDate = new Date(easternDate);
-      meetingDate.setUTCDate(meetingDate.getUTCDate() + daysUntilThursday);
-
-      let meeting = zonedDateTimeToUtc({
-        year: meetingDate.getUTCFullYear(),
-        month: meetingDate.getUTCMonth() + 1,
-        day: meetingDate.getUTCDate(),
-        hour: 20
-      });
-
-      if (meeting.getTime() <= now.getTime()) {
-        meetingDate.setUTCDate(meetingDate.getUTCDate() + 7);
-        meeting = zonedDateTimeToUtc({
-          year: meetingDate.getUTCFullYear(),
-          month: meetingDate.getUTCMonth() + 1,
-          day: meetingDate.getUTCDate(),
-          hour: 20
-        });
-      }
-
-      return meeting;
-    };
-
-    let nextMeeting = getNextMeeting();
-    if (dateElement) dateElement.textContent = spanish ? `Hora del Este: ${displayFormatter.format(nextMeeting)}` : `Eastern time: ${displayFormatter.format(nextMeeting)}`;
-    if (localDateElement) localDateElement.textContent = spanish ? `Tu hora local: ${localDisplayFormatter.format(nextMeeting)}` : `Your local time: ${localDisplayFormatter.format(nextMeeting)}`;
+    if (dateElement) dateElement.textContent = `Eastern time: ${easternFormatter.format(targetMeeting)}`;
+    if (localDateElement) localDateElement.textContent = `Your local time: ${localFormatter.format(targetMeeting)}`;
 
     const twoDigits = (value) => String(value).padStart(2, '0');
-
     const updateCountdown = () => {
-      const now = new Date();
-      let remaining = nextMeeting.getTime() - now.getTime();
-
-      if (remaining <= 0) {
-        nextMeeting = getNextMeeting(new Date(now.getTime() + 1000));
-        remaining = nextMeeting.getTime() - now.getTime();
-        if (dateElement) dateElement.textContent = spanish ? `Hora del Este: ${displayFormatter.format(nextMeeting)}` : `Eastern time: ${displayFormatter.format(nextMeeting)}`;
-        if (localDateElement) localDateElement.textContent = spanish ? `Tu hora local: ${localDisplayFormatter.format(nextMeeting)}` : `Your local time: ${localDisplayFormatter.format(nextMeeting)}`;
-      }
-
-      const totalSeconds = Math.max(0, Math.floor(remaining / 1000));
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      if (daysElement) daysElement.textContent = twoDigits(days);
-      if (hoursElement) hoursElement.textContent = twoDigits(hours);
-      if (minutesElement) minutesElement.textContent = twoDigits(minutes);
-      if (secondsElement) secondsElement.textContent = twoDigits(seconds);
+      const remaining = Math.max(0, targetMeeting.getTime() - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      if (daysElement) daysElement.textContent = twoDigits(Math.floor(totalSeconds / 86400));
+      if (hoursElement) hoursElement.textContent = twoDigits(Math.floor((totalSeconds % 86400) / 3600));
+      if (minutesElement) minutesElement.textContent = twoDigits(Math.floor((totalSeconds % 3600) / 60));
+      if (secondsElement) secondsElement.textContent = twoDigits(totalSeconds % 60);
     };
 
     updateCountdown();
